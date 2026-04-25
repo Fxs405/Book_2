@@ -526,4 +526,353 @@ footer a {
     .admin-table table {
         min-width: 600px;
     }
+    
+    .search-bar-container {
+        padding: 0.5rem;
+    }
+    
+    .search-form {
+        flex-direction: column;
+    }
+    
+    .search-form input[type="text"] {
+        border-radius: 4px;
+    }
+    
+    .search-form button {
+        border-radius: 4px;
+        margin-top: 0.5rem;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .form-half {
+        width: 100%;
+    }
+    
+    .captcha-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .captcha-input {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+}
+
+.search-bar-container {
+    background: #f8f9fa;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.search-form {
+    display: flex;
+    gap: 0;
+    max-width: 500px;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-form input[type="text"]:focus {
+    border-color: #667eea;
+}
+
+.search-form button {
+    padding: 0.7rem 1.5rem;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.3s;
+}
+
+.search-form button:hover {
+    background: #5568d3;
+}
+
+.comments-section {
+    margin-bottom: 1.5rem;
+}
+
+.comments-header {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #667eea;
+    display: inline-block;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.comment-item {
+    background: #fafbfc;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    border-left: 3px solid #667eea;
+}
+
+.comment-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: #667eea;
+    font-size: 1rem;
+}
+
+.comment-time {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.comment-content {
+    color: #444;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.no-comments {
+    text-align: center;
+    padding: 2rem;
+    color: #888;
+}
+
+.comment-form-section {
+    margin-top: 1.5rem;
+}
+
+.comment-form-section h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+.comment-form .form-row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.comment-form .form-half {
+    flex: 1;
+}
+
+.comment-form .form-group {
+    margin-bottom: 1.2rem;
+}
+
+.comment-form .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+.comment-form input[type="text"]:focus,
+.comment-form input[type="email"]:focus,
+.comment-form textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.comment-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.captcha-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.captcha-question {
+    background: #f0f4ff;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #667eea;
+    font-size: 1.1rem;
+    margin-left: 0.5rem;
+}
+
+.captcha-input {
+    width: 120px;
+    padding: 0.6rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.captcha-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.post-content h5,
+.post-content h6 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.post-content h1 {
+    font-size: 1.8rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.post-content h2 {
+    font-size: 1.5rem;
+}
+
+.post-content h3 {
+    font-size: 1.3rem;
+}
+
+.post-content h4 {
+    font-size: 1.2rem;
+}
+
+.post-content p {
+    margin-bottom: 1.2rem;
+}
+
+.post-content pre {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 1rem 1.2rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.post-content code {
+    background: #f0f0f0;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+    color: #e74c3c;
+}
+
+.post-content pre code {
+    background: none;
+    padding: 0;
+    color: #f8f8f2;
+}
+
+.post-content blockquote {
+    border-left: 4px solid #667eea;
+    padding-left: 1rem;
+    margin: 1rem 0;
+    color: #666;
+    background: #f8f9fa;
+    padding: 1rem 1.5rem;
+    border-radius: 0 4px 4px 0;
+}
+
+.post-content ul,
+.post-content ol {
+    margin: 1rem 0;
+    padding-left: 2rem;
+}
+
+.post-content li {
+    margin-bottom: 0.5rem;
+}
+
+.post-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.post-content th,
+.post-content td {
+    border: 1px solid #ddd;
+    padding: 0.7rem 1rem;
+    text-align: left;
+}
+
+.post-content th {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+.post-content tr:nth-child(even) {
+    background: #fafbfc;
+}
+
+.post-content a {
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.post-content a:hover {
+    color: #5568d3;
+    text-decoration: underline;
+}
+
+.post-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+
+.post-content hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 1.5rem 0;
+}
+
+.post-content strong {
+    font-weight: 600;
+}
+
+.post-content em {
+    font-style: italic;
 }

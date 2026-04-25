@@ -1,9 +1,42 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_user, logout_user, login_required, current_user
+import markdown
+import bleach
 from app.models import User, Post, Category, Tag
 from app import db
 
 admin = Blueprint('admin', __name__)
+
+ALLOWED_TAGS = [
+    'a', 'abbr', 'acronym', 'b', 'blockquote', 'code',
+    'dd', 'del', 'dl', 'dt', 'em', 'h1', 'h2', 'h3',
+    'h4', 'h5', 'h6', 'hr', 'i', 'img', 'li', 'ol',
+    'p', 'pre', 'q', 's', 'small', 'strike', 'strong',
+    'sub', 'sup', 'table', 'tbody', 'td', 'tfoot', 'th',
+    'thead', 'tr', 'ul', 'br', 'span'
+]
+
+ALLOWED_ATTRIBUTES = {
+    'a': ['href', 'title'],
+    'abbr': ['title'],
+    'acronym': ['title'],
+    'img': ['src', 'alt', 'title', 'width', 'height'],
+}
+
+def md_to_html(md_content):
+    html_content = markdown.markdown(
+        md_content,
+        extensions=['extra', 'codehilite', 'toc', 'tables', 'fenced_code'],
+        output_format='html'
+    )
+    clean_html = bleach.clean(
+        html_content,
+        tags=ALLOWED_TAGS,
+        attributes=ALLOWED_ATTRIBUTES,
+        styles=[],
+        strip=True
+    )
+    return clean_html
 
 @admin.route('/login', methods=['GET', 'POST'])
 def login():
@@ -50,7 +83,8 @@ def new_post():
             flash('标题和内容不能为空', 'error')
             return redirect(url_for('admin.new_post'))
         
-        post = Post(title=title, content=content, category_id=category_id)
+        html_content = md_to_html(content)
+        post = Post(title=title, content=content, html_content=html_content, category_id=category_id)
         
         for tag_id in tag_ids:
             tag = Tag.query.get(tag_id)
@@ -82,6 +116,7 @@ def edit_post(post_id):
         
         post.title = title
         post.content = content
+        post.html_content = md_to_html(content)
         post.category_id = category_id
         
         post.tags = []

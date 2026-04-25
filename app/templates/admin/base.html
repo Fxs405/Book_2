@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}后台管理{% endblock %} - 我的博客</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
 </head>
 <body>
     <header>
@@ -41,5 +42,7 @@
             <p>&copy; 2024 我的博客 - 后台管理系统</p>
         </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>

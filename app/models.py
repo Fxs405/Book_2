@@ -45,11 +45,25 @@ class Post(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), index=True)
     content = db.Column(db.Text)
+    html_content = db.Column(db.Text)
     create_time = db.Column(db.DateTime, default=datetime.now)
     update_time = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
     views = db.Column(db.Integer, default=0)
     category_id = db.Column(db.Integer, db.ForeignKey('category.id'))
     tags = db.relationship('Tag', secondary=post_tags, backref=db.backref('posts', lazy='dynamic'))
+    comments = db.relationship('Comment', backref='post', lazy='dynamic', cascade='all, delete-orphan')
     
     def __repr__(self):
         return f'<Post {self.title}>'
+
+class Comment(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nickname = db.Column(db.String(50), nullable=False)
+    email = db.Column(db.String(100), nullable=True)
+    content = db.Column(db.Text, nullable=False)
+    create_time = db.Column(db.DateTime, default=datetime.now)
+    is_visible = db.Column(db.Boolean, default=True)
+    post_id = db.Column(db.Integer, db.ForeignKey('post.id'))
+    
+    def __repr__(self):
+        return f'<Comment {self.nickname}: {self.content[:20]}>'

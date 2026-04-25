@@ -27,6 +27,15 @@
         </div>
     </header>
 
+    <div class="search-bar-container">
+        <div class="container">
+            <form class="search-form" action="{{ url_for('main.search') }}" method="get">
+                <input type="text" name="q" placeholder="搜索文章..." value="{{ query if query else '' }}">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+    </div>
+
     <main class="container">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}

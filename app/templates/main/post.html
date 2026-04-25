@@ -15,7 +15,11 @@
     </div>
     
     <div class="post-content">
-        {{ post.content | safe }}
+        {% if post.html_content %}
+            {{ post.html_content | safe }}
+        {% else %}
+            {{ post.content | safe }}
+        {% endif %}
     </div>
     
     {% if post.tags %}
@@ -29,4 +33,60 @@
     
     <a href="{{ url_for('main.index') }}" class="back-btn">← 返回首页</a>
 </article>
+
+<section class="card comments-section">
+    <h2 class="comments-header">
+        评论 ({{ comments|length }})
+    </h2>
+    
+    {% if comments %}
+    <div class="comments-list">
+        {% for comment in comments %}
+        <div class="comment-item">
+            <div class="comment-meta">
+                <span class="comment-author">{{ comment.nickname }}</span>
+                <span class="comment-time">{{ comment.create_time.strftime('%Y-%m-%d %H:%M') }}</span>
+            </div>
+            <div class="comment-content">
+                {{ comment.content | striptags | replace('\n', '<br>') | safe }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-comments">
+        <p>暂无评论，来抢沙发吧！</p>
+    </div>
+    {% endif %}
+</section>
+
+<section class="card comment-form-section">
+    <h3>发表评论</h3>
+    <form method="POST" action="{{ url_for('main.post', post_id=post.id) }}" class="comment-form">
+        <div class="form-row">
+            <div class="form-group form-half">
+                <label for="nickname">昵称 *</label>
+                <input type="text" id="nickname" name="nickname" required placeholder="您的昵称">
+            </div>
+            <div class="form-group form-half">
+                <label for="email">邮箱（选填）</label>
+                <input type="email" id="email" name="email" placeholder="您的邮箱（仅用于回复通知）">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="content">评论内容 *</label>
+            <textarea id="content" name="content" required placeholder="写下你的评论..."></textarea>
+        </div>
+        
+        <div class="form-group captcha-group">
+            <label>验证码：<span class="captcha-question">{{ captcha_question }}</span></label>
+            <input type="text" name="captcha" required placeholder="请输入计算结果" class="captcha-input">
+        </div>
+        
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">发表评论</button>
+        </div>
+    </form>
+</section>
 {% endblock %}
