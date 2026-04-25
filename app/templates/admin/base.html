@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}后台管理{% endblock %} - 我的博客</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('admin.index') }}">后台管理</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{{ url_for('main.index') }}">返回前台</a></li>
+                    <li><a href="{{ url_for('admin.posts') }}">文章管理</a></li>
+                    <li><a href="{{ url_for('admin.categories') }}">分类管理</a></li>
+                    <li><a href="{{ url_for('admin.tags') }}">标签管理</a></li>
+                    <li><a href="{{ url_for('admin.logout') }}">退出</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 我的博客 - 后台管理系统</p>
+        </div>
+    </footer>
+</body>
+</html>

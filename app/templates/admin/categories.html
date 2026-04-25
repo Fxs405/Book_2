@@ -1,0 +1,67 @@
+{% extends "admin/base.html" %}
+
+{% block title %}分类管理{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>分类管理</h1>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <h3 style="margin-bottom: 1rem;">添加新分类</h3>
+    <form method="POST" action="{{ url_for('admin.new_category') }}" style="display: flex; gap: 1rem; align-items: flex-end;">
+        <div class="form-group" style="margin-bottom: 0; flex: 1;">
+            <label for="new_category">分类名称</label>
+            <input type="text" id="new_category" name="name" required placeholder="输入分类名称">
+        </div>
+        <button type="submit" class="btn btn-primary">添加分类</button>
+    </form>
+</div>
+
+<div class="admin-table">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>分类名称</th>
+                <th>文章数量</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if categories %}
+                {% for category in categories %}
+                <tr>
+                    <td>{{ category.id }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin.edit_category', category_id=category.id) }}" style="display: flex; gap: 0.5rem; align-items: center;">
+                            <input type="text" name="name" value="{{ category.name }}" required 
+                                style="padding: 0.4rem 0.8rem; border: 1px solid #ddd; border-radius: 4px; font-size: 0.95rem;">
+                            <button type="submit" class="btn btn-secondary btn-small">保存</button>
+                        </form>
+                    </td>
+                    <td>{{ category.posts.count() }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin.delete_category', category_id=category.id) }}" 
+                            style="display: inline;" 
+                            onsubmit="return confirm('确定要删除分类「{{ category.name }}」吗？\n{% if category.posts.count() > 0 %}注意：该分类下还有 {{ category.posts.count() }} 篇文章，无法删除！{% endif %}');">
+                            <button type="submit" class="btn btn-danger btn-small" {% if category.posts.count() > 0 %}disabled title="该分类下还有文章"{% endif %}>删除</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 3rem; color: #888;">
+                        暂无分类
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 4px; color: #666; font-size: 0.9rem;">
+    💡 提示：只有没有文章的分类才能被删除。如果分类下有文章，请先将文章移动到其他分类或删除文章。
+</div>
+{% endblock %}

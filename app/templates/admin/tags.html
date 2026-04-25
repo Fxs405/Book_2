@@ -1,0 +1,61 @@
+{% extends "admin/base.html" %}
+
+{% block title %}标签管理{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>标签管理</h1>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <h3 style="margin-bottom: 1rem;">添加新标签</h3>
+    <form method="POST" action="{{ url_for('admin.new_tag') }}" style="display: flex; gap: 1rem; align-items: flex-end;">
+        <div class="form-group" style="margin-bottom: 0; flex: 1;">
+            <label for="new_tag">标签名称</label>
+            <input type="text" id="new_tag" name="name" required placeholder="输入标签名称">
+        </div>
+        <button type="submit" class="btn btn-primary">添加标签</button>
+    </form>
+</div>
+
+<div class="admin-table">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>标签名称</th>
+                <th>关联文章数</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if tags %}
+                {% for tag in tags %}
+                <tr>
+                    <td>{{ tag.id }}</td>
+                    <td><span class="tag" style="background: #667eea; color: white;">{{ tag.name }}</span></td>
+                    <td>{{ tag.posts.count() }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin.delete_tag', tag_id=tag.id) }}" 
+                            style="display: inline;" 
+                            onsubmit="return confirm('确定要删除标签「{{ tag.name }}」吗？\n{% if tag.posts.count() > 0 %}注意：该标签还关联着 {{ tag.posts.count() }} 篇文章，无法删除！{% endif %}');">
+                            <button type="submit" class="btn btn-danger btn-small" {% if tag.posts.count() > 0 %}disabled title="该标签还关联着文章"{% endif %}>删除</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 3rem; color: #888;">
+                        暂无标签
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 4px; color: #666; font-size: 0.9rem;">
+    💡 提示：只有没有关联任何文章的标签才能被删除。如果标签已被文章使用，请先从文章中移除该标签。
+</div>
+{% endblock %}

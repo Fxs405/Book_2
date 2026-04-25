@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+
+{% block title %}文章管理{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>文章管理</h1>
+    <a href="{{ url_for('admin.new_post') }}" class="btn btn-primary">+ 发布新文章</a>
+</div>
+
+<div class="admin-table">
+    <table>
+        <thead>
+            <tr>
+                <th>标题</th>
+                <th>分类</th>
+                <th>阅读量</th>
+                <th>发布时间</th>
+                <th>更新时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if posts %}
+                {% for post in posts %}
+                <tr>
+                    <td>
+                        <a href="{{ url_for('main.post', post_id=post.id) }}" target="_blank" style="color: #333; text-decoration: none;">
+                            {{ post.title[:30] }}{% if post.title|length > 30 %}...{% endif %}
+                        </a>
+                    </td>
+                    <td>{{ post.category.name if post.category else '未分类' }}</td>
+                    <td>{{ post.views }}</td>
+                    <td>{{ post.create_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ post.update_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('admin.edit_post', post_id=post.id) }}" class="btn btn-secondary btn-small">编辑</a>
+                        <form method="POST" action="{{ url_for('admin.delete_post', post_id=post.id) }}" style="display: inline;" onsubmit="return confirm('确定要删除这篇文章吗？');">
+                            <button type="submit" class="btn btn-danger btn-small">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 3rem; color: #888;">
+                        暂无文章，<a href="{{ url_for('admin.new_post') }}">点击发布第一篇文章</a>
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
