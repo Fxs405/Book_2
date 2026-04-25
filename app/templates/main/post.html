@@ -15,7 +15,7 @@
     </div>
     
     <div class="post-content">
-        {{ post.content | safe }}
+        {{ post.content | markdown | safe }}
     </div>
     
     {% if post.tags %}
@@ -29,4 +29,48 @@
     
     <a href="{{ url_for('main.index') }}" class="back-btn">← 返回首页</a>
 </article>
+
+<div class="card comments-section">
+    <h3>评论 ({{ post.comments.count() }})</h3>
+    
+    <div class="comment-form">
+        <h4>发表评论</h4>
+        <form method="POST" action="{{ url_for('main.post', post_id=post.id) }}">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="author">昵称</label>
+                    <input type="text" id="author" name="author" required placeholder="请输入您的昵称">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="content">评论内容</label>
+                <textarea id="content" name="content" required placeholder="请输入您的评论..."></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group captcha-group">
+                    <label>验证码</label>
+                    <div class="captcha-display">{{ captcha }}</div>
+                    <input type="text" name="captcha" required placeholder="计算结果" class="captcha-input">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">发表评论</button>
+        </form>
+    </div>
+    
+    <div class="comments-list">
+        {% for comment in post.comments %}
+        <div class="comment-item">
+            <div class="comment-header">
+                <span class="comment-author">{{ comment.author }}</span>
+                <span class="comment-time">{{ comment.create_time.strftime('%Y-%m-%d %H:%M') }}</span>
+            </div>
+            <div class="comment-content">{{ comment.content }}</div>
+        </div>
+        {% else %}
+        <div class="no-comments">
+            <p>暂无评论，来发表第一条评论吧！</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
 {% endblock %}

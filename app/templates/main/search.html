@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if query %}
+        搜索: {{ query }} - 我的博客
+    {% else %}
+        搜索 - 我的博客
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>
+        {% if query %}
+            搜索结果: "{{ query }}"
+        {% else %}
+            搜索文章
+        {% endif %}
+    </h2>
+    
+    {% if query %}
+        {% if posts %}
+            <p style="margin-bottom: 1rem; color: #666;">共找到 {{ pagination.total }} 篇相关文章</p>
+            {% for post in posts %}
+            <article class="post-item">
+                <h3><a href="{{ url_for('main.post', post_id=post.id) }}">{{ post.title }}</a></h3>
+                <div class="post-meta">
+                    <span>📅 {{ post.create_time.strftime('%Y-%m-%d %H:%M') }}</span>
+                    <span>📁 {{ post.category.name if post.category else '未分类' }}</span>
+                    <span>👁️ {{ post.views }} 阅读</span>
+                </div>
+                <div class="post-excerpt">
+                    {{ post.content[:200] | striptags }}{% if post.content|length > 200 %}...{% endif %}
+                </div>
+                <a href="{{ url_for('main.post', post_id=post.id) }}" class="read-more">阅读更多 →</a>
+            </article>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>没有找到与 "{{ query }}" 相关的文章</p>
+                <p style="margin-top: 1rem;"><a href="{{ url_for('main.index') }}">返回首页</a></p>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="empty-state">
+            <p>请输入关键词进行搜索</p>
+        </div>
+    {% endif %}
+</div>
+
+{% if pagination and pagination.pages > 1 %}
+<div class="pagination">
+    {% if pagination.has_prev %}
+        <a href="{{ url_for('main.search', page=pagination.prev_num, q=query) }}">&laquo; 上一页</a>
+    {% else %}
+        <span class="disabled">&laquo; 上一页</span>
+    {% endif %}
+    
+    {% for page in pagination.iter_pages() %}
+        {% if page %}
+            {% if page != pagination.page %}
+                <a href="{{ url_for('main.search', page=page, q=query) }}">{{ page }}</a>
+            {% else %}
+                <span class="current">{{ page }}</span>
+            {% endif %}
+        {% else %}
+            <span class="ellipsis">...</span>
+        {% endif %}
+    {% endfor %}
+    
+    {% if pagination.has_next %}
+        <a href="{{ url_for('main.search', page=pagination.next_num, q=query) }}">下一页 &raquo;</a>
+    {% else %}
+        <span class="disabled">下一页 &raquo;</span>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
