@@ -43,8 +43,18 @@
         </div>
         
         <div class="form-group">
-            <label for="content">正文内容</label>
+            <label for="content">正文内容 <span style="color: #888; font-weight: normal;">(支持 Markdown 语法)</span></label>
+            <div class="editor-toolbar">
+                <button type="button" class="md-btn" onclick="insertText('**', '**')">粗体</button>
+                <button type="button" class="md-btn" onclick="insertText('*', '*')">斜体</button>
+                <button type="button" class="md-btn" onclick="insertText('# ', '')">标题</button>
+                <button type="button" class="md-btn" onclick="insertText('`', '`')">代码</button>
+                <button type="button" class="md-btn" onclick="insertText('[', '](url)')">链接</button>
+                <button type="button" class="md-btn" onclick="insertText('![', '](url)')">图片</button>
+                <button type="button" class="md-btn" onclick="togglePreview()">预览</button>
+            </div>
             <textarea id="content" name="content" required>{{ post.content if post else '' }}</textarea>
+            <div id="preview" class="markdown-preview" style="display: none;"></div>
         </div>
         
         <div class="form-group" style="margin-top: 2rem;">
@@ -53,4 +63,61 @@
         </div>
     </form>
 </div>
+
+<script>
+    function insertText(before, after) {
+        var textarea = document.getElementById('content');
+        var start = textarea.selectionStart;
+        var end = textarea.selectionEnd;
+        var selectedText = textarea.value.substring(start, end);
+        var newText = textarea.value.substring(0, start) + before + selectedText + after + textarea.value.substring(end);
+        textarea.value = newText;
+        textarea.focus();
+        textarea.setSelectionRange(start + before.length, start + before.length + selectedText.length);
+    }
+
+    function togglePreview() {
+        var textarea = document.getElementById('content');
+        var preview = document.getElementById('preview');
+        
+        if (preview.style.display === 'none') {
+            textarea.style.display = 'none';
+            preview.style.display = 'block';
+            renderPreview();
+        } else {
+            textarea.style.display = 'block';
+            preview.style.display = 'none';
+        }
+    }
+
+    function renderPreview() {
+        var textarea = document.getElementById('content');
+        var preview = document.getElementById('preview');
+        preview.innerHTML = simpleMarkdown(textarea.value);
+    }
+
+    function simpleMarkdown(text) {
+        text = text.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+        text = text.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+        text = text.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+        text = text.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>');
+        text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
+        text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+        text = text.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+        text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+        text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+        text = text.replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>');
+        text = text.replace(/^\* (.*$)/gim, '<li>$1</li>');
+        text = text.replace(/^- (.*$)/gim, '<li>$1</li>');
+        text = text.replace(/^\d+\. (.*$)/gim, '<li>$1</li>');
+        text = text.replace(/\n\n/g, '</p><p>');
+        text = text.replace(/^([^<].*)$/gim, '<p>$1</p>');
+        text = text.replace(/<p><h/g, '<h');
+        text = text.replace(/<\/h\d><\/p>/g, '</h$1>');
+        text = text.replace(/<p><blockquote>/g, '<blockquote>');
+        text = text.replace(/<\/blockquote><\/p>/g, '</blockquote>');
+        return text;
+    }
+</script>
 {% endblock %}
