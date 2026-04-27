@@ -505,6 +505,192 @@ footer a {
     text-decoration: underline;
 }
 
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.search-form input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.search-form button {
+    padding: 0.6rem 1rem;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.search-form button:hover {
+    background: #5568d3;
+}
+
+.rss-link {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #f89406;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.rss-link:hover {
+    background: #e67e22;
+    color: white;
+    text-decoration: none;
+}
+
+.comments-section {
+    margin-top: 2rem;
+}
+
+.comments-section h3 {
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #667eea;
+}
+
+.comment-form {
+    margin-bottom: 2rem;
+}
+
+.comment-form h4 {
+    color: #333;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.comment-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.comment-form .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.comment-form .form-group input[type="text"],
+.comment-form .form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.comment-form .form-group input[type="text"]:focus,
+.comment-form .form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.comment-form .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.captcha-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.captcha-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.captcha-question {
+    background: #f0f0f0;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.captcha-group input[type="text"] {
+    width: 120px !important;
+    flex: none;
+}
+
+.submit-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover {
+    background: #5568d3;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.comment-item {
+    background: white;
+    border-radius: 8px;
+    padding: 1.2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: #667eea;
+    font-size: 1rem;
+}
+
+.comment-time {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.comment-content {
+    color: #444;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
 @media (max-width: 768px) {
     header .container {
         flex-direction: column;
@@ -525,5 +711,22 @@ footer a {
     
     .admin-table table {
         min-width: 600px;
+    }
+    
+    .search-form {
+        flex-direction: column;
+    }
+    
+    .search-form input[type="text"] {
+        width: 100%;
+    }
+    
+    .captcha-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .captcha-group input[type="text"] {
+        width: 100% !important;
     }
 }

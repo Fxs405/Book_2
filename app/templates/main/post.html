@@ -29,4 +29,47 @@
     
     <a href="{{ url_for('main.index') }}" class="back-btn">← 返回首页</a>
 </article>
+
+<div class="comments-section">
+    <h3>评论 ({{ comments | length }})</h3>
+    
+    <div class="comment-form card">
+        <h4>发表评论</h4>
+        <form action="{{ url_for('main.post', post_id=post.id) }}" method="post">
+            <div class="form-group">
+                <label for="author">昵称（可选）：</label>
+                <input type="text" id="author" name="author" placeholder="匿名访客" maxlength="64">
+            </div>
+            <div class="form-group">
+                <label for="content">评论内容：</label>
+                <textarea id="content" name="content" rows="4" placeholder="请输入评论内容..." required></textarea>
+            </div>
+            <div class="form-group captcha-group">
+                <label for="captcha">验证码：<span class="captcha-question">{{ captcha_question }}</span></label>
+                <input type="text" id="captcha" name="captcha" placeholder="请输入计算结果" required>
+            </div>
+            <button type="submit" class="submit-btn">发表评论</button>
+        </form>
+    </div>
+    
+    <div class="comments-list">
+        {% if comments %}
+            {% for comment in comments %}
+            <div class="comment-item card">
+                <div class="comment-header">
+                    <span class="comment-author">{{ comment.author }}</span>
+                    <span class="comment-time">{{ comment.create_time.strftime('%Y-%m-%d %H:%M') }}</span>
+                </div>
+                <div class="comment-content">
+                    {{ comment.content }}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>暂无评论，快来抢沙发吧！</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

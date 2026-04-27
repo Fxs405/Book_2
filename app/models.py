@@ -50,6 +50,17 @@ class Post(db.Model):
     views = db.Column(db.Integer, default=0)
     category_id = db.Column(db.Integer, db.ForeignKey('category.id'))
     tags = db.relationship('Tag', secondary=post_tags, backref=db.backref('posts', lazy='dynamic'))
+    comments = db.relationship('Comment', backref='post', lazy='dynamic', order_by='desc(Comment.create_time)')
     
     def __repr__(self):
         return f'<Post {self.title}>'
+
+class Comment(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    content = db.Column(db.Text, nullable=False)
+    author = db.Column(db.String(64), default='匿名访客')
+    create_time = db.Column(db.DateTime, default=datetime.now)
+    post_id = db.Column(db.Integer, db.ForeignKey('post.id'))
+    
+    def __repr__(self):
+        return f'<Comment {self.id} for Post {self.post_id}>'
