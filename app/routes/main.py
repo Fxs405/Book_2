@@ -3,10 +3,13 @@ from flask import current_app
 from datetime import datetime, timedelta
 from xml.etree.ElementTree import Element, SubElement, tostring
 import random
+import json
 from app.models import Post, Category, Tag, Comment
 from app import db
 
 main = Blueprint('main', __name__)
+
+VIEW_COOLDOWN_SECONDS = 30
 
 def generate_captcha():
     a = random.randint(1, 10)
@@ -22,6 +25,30 @@ def generate_captcha():
     question = f'{a} {op} {b} = ?'
     session['captcha_answer'] = answer
     return question
+
+def get_view_history():
+    cookie = request.cookies.get('view_history')
+    if cookie:
+        try:
+            return json.loads(cookie)
+        except (json.JSONDecodeError, ValueError):
+            return {}
+    return {}
+
+def should_count_view(post_id):
+    history = get_view_history()
+    post_id_str = str(post_id)
+    if post_id_str not in history:
+        return True
+    last_view_time = datetime.fromtimestamp(history[post_id_str])
+    if datetime.now() - last_view_time > timedelta(seconds=VIEW_COOLDOWN_SECONDS):
+        return True
+    return False
+
+def update_view_history(post_id):
+    history = get_view_history()
+    history[str(post_id)] = datetime.now().timestamp()
+    return json.dumps(history)
 
 @main.route('/')
 def index():
@@ -67,8 +94,7 @@ def post(post_id):
         return redirect(url_for('main.post', post_id=post_id))
     
     if request.method == 'GET':
-        view_cookie = request.cookies.get(f'viewed_post_{post_id}')
-        if not view_cookie:
+        if should_count_view(post_id):
             post.views += 1
             db.session.commit()
     
@@ -78,9 +104,10 @@ def post(post_id):
     resp = make_response(render_template('main/post.html', post=post, categories=categories,
                                          captcha_question=captcha_question, comments=comments))
     
-    if not request.cookies.get(f'viewed_post_{post_id}'):
-        expires = datetime.now() + timedelta(hours=1)
-        resp.set_cookie(f'viewed_post_{post_id}', '1', expires=expires)
+    if should_count_view(post_id):
+        view_history = update_view_history(post_id)
+        expires = datetime.now() + timedelta(days=30)
+        resp.set_cookie('view_history', view_history, expires=expires)
     
     return resp
 
